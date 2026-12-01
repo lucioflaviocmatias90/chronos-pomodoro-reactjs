@@ -1,21 +1,26 @@
-import { useEffect, useState } from "react";
-import type { TaskStateModel } from "../../models/TaskStateModel";
+import { useEffect, useReducer } from "react";
 import { initialTaskState } from "./initialTaskState";
 import { TaskContext } from "./TaskContext";
+import { taskReducer } from "./taskReducer";
 
 type TaskContextProviderProps = {
   children: React.ReactNode;
 };
 
 export function TaskContextProvider({ children }: TaskContextProviderProps) {
-  const [taskState, setTaskState] = useState<TaskStateModel>(initialTaskState);
+  const [reducedTaskState, dispatch] = useReducer(
+    taskReducer,
+    initialTaskState,
+  );
 
   useEffect(() => {
-    console.log('TaskContextProvider - useEffect', taskState)
-  }, [taskState])
+    console.log("TaskContextProvider - useEffect", reducedTaskState);
+  }, [reducedTaskState]);
 
   return (
-    <TaskContext.Provider value={{ taskState, setTaskState }}>
+    <TaskContext.Provider
+      value={{ taskState: reducedTaskState, dispatch }}
+    >
       {children}
     </TaskContext.Provider>
   );
