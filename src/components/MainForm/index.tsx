@@ -7,6 +7,7 @@ import { getNextCycleType } from "../../utils/getNextCycleType";
 import { Cycles } from "../Cycles";
 import { DefaultButton } from "../DefaultButton";
 import { DefaultInput } from "../DefaultInput";
+import { Tips } from "../Tips";
 
 export function MainForm() {
   const { taskState, dispatch } = useTaskContext();
@@ -55,6 +56,10 @@ export function MainForm() {
           ref={taskNameInput}
           disabled={taskState.activeTask !== null}
         />
+      </div>
+
+      <div className="formRow">
+        <Tips />
       </div>
 
       {taskState.currentCycle !== 0 && (
