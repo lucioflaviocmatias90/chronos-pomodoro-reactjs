@@ -1,37 +1,42 @@
 import type { TaskStateModel } from "../models/TaskStateModel";
-
-let instance: TimerWorkerManager | null = null;
+import TimerWorker from "./timerWorker.js?worker";
 
 export class TimerWorkerManager {
-  // private static instance: TimerWorkerManager | null = null;
-  private worker: Worker;
+  private static instance: TimerWorkerManager | null = null;
+  private worker: Worker | null = null;
+  private messageHandler: ((event: MessageEvent) => void) | null = null;
 
   private constructor() {
-    this.worker = new Worker(new URL("./timerWorker.js", import.meta.url));
+  }
+
+  private getWorker(): Worker {
+    if (!this.worker) {
+      this.worker = new TimerWorker();
+      this.worker.onmessage = this.messageHandler;
+    }
+
+    return this.worker;
   }
 
   public static getInstance(): TimerWorkerManager {
-    // if (!TimerWorkerManager.instance) {
-    if (!instance) {
-      // TimerWorkerManager.instance = new TimerWorkerManager();
-      instance = new TimerWorkerManager();
+    if (!TimerWorkerManager.instance) {
+      TimerWorkerManager.instance = new TimerWorkerManager();
     }
 
-    // return TimerWorkerManager.instance;
-    return instance;
+    return TimerWorkerManager.instance;
   }
 
   public postMessage(message: TaskStateModel): void {
-    this.worker.postMessage(message);
+    this.getWorker().postMessage(message);
   }
 
   public onmessage(callback: (event: MessageEvent) => void) {
-    this.worker.onmessage = callback;
+    this.messageHandler = callback;
+    this.getWorker().onmessage = callback;
   }
 
   public terminate(): void {
-    this.worker.terminate();
-    // TimerWorkerManager.instance = null;
-    instance = null;
+    this.worker?.terminate();
+    this.worker = null;
   }
 }
