@@ -1,5 +1,9 @@
+import type { TaskStateModel } from "../models/TaskStateModel";
+
+let instance: TimerWorkerManager | null = null;
+
 export class TimerWorkerManager {
-  private static instance: TimerWorkerManager | null = null;
+  // private static instance: TimerWorkerManager | null = null;
   private worker: Worker;
 
   private constructor() {
@@ -7,23 +11,27 @@ export class TimerWorkerManager {
   }
 
   public static getInstance(): TimerWorkerManager {
-    if (!TimerWorkerManager.instance) {
-      TimerWorkerManager.instance = new TimerWorkerManager();
+    // if (!TimerWorkerManager.instance) {
+    if (!instance) {
+      // TimerWorkerManager.instance = new TimerWorkerManager();
+      instance = new TimerWorkerManager();
     }
 
-    return TimerWorkerManager.instance;
+    // return TimerWorkerManager.instance;
+    return instance;
   }
 
-  public postMessage(message: any): void {
+  public postMessage(message: TaskStateModel): void {
     this.worker.postMessage(message);
   }
 
-  public onMessage(callback: (event: MessageEvent) => void): void {
+  public onmessage(callback: (event: MessageEvent) => void) {
     this.worker.onmessage = callback;
   }
 
   public terminate(): void {
     this.worker.terminate();
-    TimerWorkerManager.instance = null;
+    // TimerWorkerManager.instance = null;
+    instance = null;
   }
 }
