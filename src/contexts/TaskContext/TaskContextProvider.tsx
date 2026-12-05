@@ -18,10 +18,17 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
 
   worker.onmessage((event: MessageEvent) => {
     const countDownSeconds = event.data;
+    console.log("Worker onmessage - countDownSeconds:", countDownSeconds);
 
     if (countDownSeconds <= 0) {
       console.log("Worker COMPLETED - countDownSeconds:", countDownSeconds);
+      dispatch({ type: "COMPLETE_TASK" });
       worker.terminate();
+    } else {
+      dispatch({
+        type: "COUNT_DOWN",
+        payload: { secondsRemaining: countDownSeconds },
+      });
     }
 
     console.log("TaskContextProvider - worker.onmessage", event.data);
@@ -34,7 +41,6 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
       worker.terminate();
     }
 
-    console.log("TaskContextProvider - useEffect - postMessage", reducedTaskState);
     worker.postMessage({ ...reducedTaskState });
   }, [worker, reducedTaskState]);
 
