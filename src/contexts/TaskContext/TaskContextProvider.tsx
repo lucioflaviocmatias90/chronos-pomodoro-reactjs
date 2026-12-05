@@ -39,6 +39,7 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
 
     if (!reducedTaskState.activeTask) {
       worker.terminate();
+      return;
     }
 
     worker.postMessage({ ...reducedTaskState });
