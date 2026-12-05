@@ -30,7 +30,7 @@ export function MainForm() {
       interruptedDate: null,
       duration: taskState.config[nextCycleType],
       type: nextCycleType,
-    };    
+    };
 
     dispatch({
       type: "START_TASK",
@@ -39,10 +39,7 @@ export function MainForm() {
   };
 
   function handleInterruptTask() {
-    dispatch({
-      type: "INTERRUPT_TASK",
-      payload: {} as TaskModel,
-    });
+    dispatch({ type: "INTERRUPT_TASK" });
   }
 
   return (
@@ -78,8 +75,8 @@ export function MainForm() {
             color={"green"}
             key="startTaskButton"
           />
-        )} 
-        
+        )}
+
         {taskState.activeTask && (
           <DefaultButton
             aria-label={"Interromper tarefa atual"}
