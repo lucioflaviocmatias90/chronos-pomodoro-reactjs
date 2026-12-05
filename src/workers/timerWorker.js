@@ -1,8 +1,8 @@
 let isRunning = false;
 
-self.onmessage = function(event) {
-  console.log('timerWorker.js received message:', event.data);
+console.log('timerWorker.js initialized');
 
+self.onmessage = function(event) {
   if (isRunning) return;
 
   isRunning = true;
@@ -18,8 +18,6 @@ self.onmessage = function(event) {
 
     const now = Date.now();
     countDownSeconds = Math.floor((endDate - now) / 1000);
-
-    console.log('Timer worker tick:', countDownSeconds);
 
     setTimeout(tick, 1000);
   }
