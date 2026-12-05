@@ -40,6 +40,39 @@ export function taskReducer(
         }),
       };
 
+    case TaskActionTypes.RESET_TASK:
+      return {
+        ...taskState,
+        activeTask: null,
+        secondsRemaining: 0,
+        formattedSecondsRemaining: '00:00',
+      };
+
+    case TaskActionTypes.COUNT_DOWN:
+      const { secondsRemaining: newSecondsRemaining } = action.payload;
+      return {
+        ...taskState,
+        secondsRemaining: newSecondsRemaining,
+        formattedSecondsRemaining: formatSecondsToMinutes(newSecondsRemaining),
+      };
+
+    case TaskActionTypes.COMPLETE_TASK:
+      return {
+        ...taskState,
+        activeTask: null,
+        secondsRemaining: 0,
+        formattedSecondsRemaining: '00:00',
+        tasks: taskState.tasks.map((task) => {
+          if (task.id === taskState.activeTask?.id) {
+            return {
+              ...task,
+              completedDate: Date.now(),
+            };
+          }
+          return task;
+        }),
+      };
+
     default:
       return taskState;
   }
