@@ -13,6 +13,8 @@ import { Tips } from "../Tips";
 export function MainForm() {
   const { taskState, dispatch } = useTaskContext();
   const taskNameInput = useRef<HTMLInputElement>(null);
+  const lastTaskName = taskState.tasks[taskState.tasks.length - 1]?.name || "";
+
   const nextCycle = getNextCycle(taskState.currentCycle);
   const nextCycleType = getNextCycleType(nextCycle);
 
@@ -64,6 +66,7 @@ export function MainForm() {
           placeholder="Digite sua tarefa"
           ref={taskNameInput}
           disabled={taskState.activeTask !== null}
+          defaultValue={lastTaskName}
         />
       </div>
 
