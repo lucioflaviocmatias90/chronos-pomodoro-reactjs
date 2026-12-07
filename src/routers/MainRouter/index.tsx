@@ -8,7 +8,6 @@ function ScrollToTop() {
   const { pathname } = useLocation();
   
   useEffect(() => {
-    console.log("pathname", pathname);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathname]);
   
