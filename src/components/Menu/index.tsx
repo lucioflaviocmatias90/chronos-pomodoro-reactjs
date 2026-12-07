@@ -6,7 +6,7 @@ import {
   SunIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { RouterLink } from "../RouterLink";
 import style from "./style.module.css";
 
 type AvailableThemes = "dark" | "light";
@@ -37,34 +37,34 @@ export function Menu() {
 
   return (
     <nav className={style.menu}>
-      <Link to="/" className={style.menuLink} aria-label="Home" title="Home">
+      <RouterLink href="/" className={style.menuLink} aria-label="Home" title="Home">
         <HouseIcon />
-      </Link>
-      <Link
-        to="#"
+      </RouterLink>
+      <RouterLink
+        href="/history"
         className={style.menuLink}
         aria-label="Histórico"
         title="Histórico"
       >
         <HistoryIcon />
-      </Link>
-      <Link
-        to="#"
+      </RouterLink>
+      <RouterLink
+        href="/settings"
         className={style.menuLink}
         aria-label="Configurações"
         title="Configurações"
       >
         <SettingsIcon />
-      </Link>
-      <Link
-        to="#"
+      </RouterLink>
+      <RouterLink
+        href="#"
         className={style.menuLink}
         aria-label="Tema"
         title="Tema"
         onClick={handleThemeChange}
       >
         {nextThemeIcon[theme]}
-      </Link>
+      </RouterLink>
     </nav>
   );
 }
