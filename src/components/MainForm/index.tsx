@@ -1,5 +1,6 @@
 import { PlayCircleIcon, StopCircleIcon } from "lucide-react";
 import { useRef } from "react";
+import { showMessage } from "../../adapters/showMessage";
 import { useTaskContext } from "../../contexts/TaskContext/useTaskContext";
 import type { TaskModel } from "../../models/TaskModel";
 import { getNextCycle } from "../../utils/getNextCycle";
@@ -21,6 +22,11 @@ export function MainForm() {
     if (!taskNameInput.current) return;
 
     const taskName = taskNameInput.current.value.trim();
+
+    if (taskName === "") {
+      showMessage.warn("Por favor, insira um nome para a tarefa antes de iniciar.");
+      return;
+    }
 
     const newTask: TaskModel = {
       id: Date.now().toString(),
