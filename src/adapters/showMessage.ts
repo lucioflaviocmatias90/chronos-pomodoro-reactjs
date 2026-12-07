@@ -6,4 +6,6 @@ export const showMessage = {
     warning: (message: string) => toast.warning(message),
     warn: (message: string) => toast.warn(message),
     info: (message: string) => toast.info(message),
+    dismiss: () => toast.dismiss(),
+    dismissAll: () => toast.dismiss(),
 }

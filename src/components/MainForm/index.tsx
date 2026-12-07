@@ -18,6 +18,7 @@ export function MainForm() {
 
   const handleCreateNewTask = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    showMessage.dismissAll();
 
     if (!taskNameInput.current) return;
 
@@ -42,9 +43,14 @@ export function MainForm() {
       type: "START_TASK",
       payload: newTask,
     });
+
+    showMessage.success("Tarefa iniciada com sucesso!");
   };
 
   function handleInterruptTask() {
+    showMessage.dismissAll();
+    showMessage.error("Tarefa interrompida.");
+
     dispatch({ type: "INTERRUPT_TASK" });
   }
 
