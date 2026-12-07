@@ -1,10 +1,11 @@
+import { Link } from "react-router";
 import style from "./style.module.css";
 
 export function Footer() {
   return (
     <footer className={style.footer}>
-      <a href="#">Entenda como funciona a técnica Pomodoro</a>
-      <a href="#">Chronos Pomodoro &copy; {new Date().getFullYear()} Feito com ❤️</a>
+      <Link to="/about-pomodoro">Entenda como funciona a técnica Pomodoro</Link>
+      <Link to="/">Chronos Pomodoro &copy; {new Date().getFullYear()} Feito com ❤️</Link>
     </footer>
   );
 }
