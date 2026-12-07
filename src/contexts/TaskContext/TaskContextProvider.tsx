@@ -1,4 +1,5 @@
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useRef } from "react";
+import { loadBeep } from "../../utils/loadBeep";
 import { TimerWorkerManager } from "../../workers/TimerWorkerManager";
 import { initialTaskState } from "./initialTaskState";
 import { TaskContext } from "./TaskContext";
@@ -13,6 +14,7 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
     taskReducer,
     initialTaskState,
   );
+  const playBeepRef = useRef<ReturnType<typeof loadBeep> | null>(null);
 
   const worker = TimerWorkerManager.getInstance();
 
@@ -20,7 +22,10 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
     const countDownSeconds = event.data;
 
     if (countDownSeconds <= 0) {
-      console.log("Worker COMPLETED - countDownSeconds:", countDownSeconds);
+      if (playBeepRef.current) {
+        console.log("TaskContextProvider - playBeepRef.current() - playing beep sound");
+        playBeepRef.current();
+      }
       dispatch({ type: "COMPLETE_TASK" });
       worker.terminate();
     } else {
@@ -41,6 +46,14 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
 
     worker.postMessage({ ...reducedTaskState });
   }, [worker, reducedTaskState]);
+
+  useEffect(() => {
+    if (reducedTaskState.activeTask && playBeepRef.current === null) {
+      playBeepRef.current = loadBeep();
+    } else {
+      playBeepRef.current = null;
+    }
+  }, [reducedTaskState.activeTask]);
 
   return (
     <TaskContext.Provider value={{ taskState: reducedTaskState, dispatch }}>
