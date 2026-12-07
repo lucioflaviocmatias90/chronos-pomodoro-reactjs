@@ -44,6 +44,8 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
       return;
     }
 
+    document.title = `${reducedTaskState.formattedSecondsRemaining} - Chronos Pomodoro`;
+
     worker.postMessage({ ...reducedTaskState });
   }, [worker, reducedTaskState]);
 
