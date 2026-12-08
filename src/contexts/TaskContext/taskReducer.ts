@@ -1,6 +1,7 @@
 import type { TaskStateModel } from "../../models/TaskStateModel";
 import { formatSecondsToMinutes } from "../../utils/formatSecondsToMinutes";
 import { getNextCycle } from "../../utils/getNextCycle";
+import { initialTaskState } from "./initialTaskState";
 import { TaskActionTypes, type TaskActionModel } from "./taskActions";
 
 export function taskReducer(
@@ -28,7 +29,7 @@ export function taskReducer(
         ...taskState,
         activeTask: null,
         secondsRemaining: 0,
-        formattedSecondsRemaining: '00:00',
+        formattedSecondsRemaining: "00:00",
         tasks: taskState.tasks.map((task) => {
           if (task.id === taskState.activeTask?.id) {
             return {
@@ -41,12 +42,7 @@ export function taskReducer(
       };
 
     case TaskActionTypes.RESET_TASK:
-      return {
-        ...taskState,
-        activeTask: null,
-        secondsRemaining: 0,
-        formattedSecondsRemaining: '00:00',
-      };
+      return { ...initialTaskState };
 
     case TaskActionTypes.COUNT_DOWN:
       const { secondsRemaining: newSecondsRemaining } = action.payload;
@@ -61,7 +57,7 @@ export function taskReducer(
         ...taskState,
         activeTask: null,
         secondsRemaining: 0,
-        formattedSecondsRemaining: '00:00',
+        formattedSecondsRemaining: "00:00",
         tasks: taskState.tasks.map((task) => {
           if (task.id === taskState.activeTask?.id) {
             return {

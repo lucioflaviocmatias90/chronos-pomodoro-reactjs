@@ -21,7 +21,6 @@ export type TaskActionModel =
     }
   | {
       type: "RESET_TASK";
-      payload: TaskModel;
     }
   | {
       type: "COUNT_DOWN";

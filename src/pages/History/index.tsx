@@ -10,7 +10,7 @@ import { formatDate } from "../../utils/formatDate";
 import style from "./style.module.css";
 
 export function History() {
-  const { taskState } = useTaskContext();
+  const { taskState, dispatch } = useTaskContext();
 
   function getTaskStatus(task: TaskModel, activeTask: TaskModel | null) {
     if (task.completedDate) return "Completa";
@@ -31,7 +31,9 @@ export function History() {
   }
 
   function handleDeleteAllHistory() {
-    // Implement the logic to delete all history here
+    if (!confirm("Tem certeza?")) return;
+
+    dispatch({ type: "RESET_TASK" });
   }
 
   return (
@@ -39,15 +41,17 @@ export function History() {
       <Container>
         <Heading>
           <span>History</span>
-          <span className={style.buttonContainer}>
-            <DefaultButton
-              icon={<TrashIcon />}
-              color="red"
-              aria-label="Apagar todo o histórico"
-              title="Apagar todo o histórico"
-              onClick={handleDeleteAllHistory}
-            />
-          </span>
+          {taskState.tasks.length > 0 && (
+            <span className={style.buttonContainer}>
+              <DefaultButton
+                icon={<TrashIcon />}
+                color="red"
+                aria-label="Apagar todo o histórico"
+                title="Apagar todo o histórico"
+                onClick={handleDeleteAllHistory}
+              />
+            </span>
+          )}
         </Heading>
       </Container>
 
