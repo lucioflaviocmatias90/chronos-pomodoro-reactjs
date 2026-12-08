@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef } from "react";
+import type { TaskStateModel } from "../../models/TaskStateModel";
 import { loadBeep } from "../../utils/loadBeep";
 import { TimerWorkerManager } from "../../workers/TimerWorkerManager";
 import { initialTaskState } from "./initialTaskState";
@@ -13,6 +14,24 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
   const [reducedTaskState, dispatch] = useReducer(
     taskReducer,
     initialTaskState,
+    () => {
+      const storedTaskState = localStorage.getItem("taskState");
+
+      if (storedTaskState === null) {
+        return initialTaskState;
+      }
+
+      const parsedStoredTaskState = JSON.parse(
+        storedTaskState,
+      ) as TaskStateModel;
+
+      return {
+        ...parsedStoredTaskState,
+        activeTask: null,
+        secondsRemaining: 0,
+        formattedSecondsRemaining: "00:00",
+      };
+    },
   );
   const playBeepRef = useRef<ReturnType<typeof loadBeep> | null>(null);
 
@@ -23,7 +42,9 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
 
     if (countDownSeconds <= 0) {
       if (playBeepRef.current) {
-        console.log("TaskContextProvider - playBeepRef.current() - playing beep sound");
+        console.log(
+          "TaskContextProvider - playBeepRef.current() - playing beep sound",
+        );
         playBeepRef.current();
       }
       dispatch({ type: "COMPLETE_TASK" });
@@ -38,6 +59,8 @@ export function TaskContextProvider({ children }: TaskContextProviderProps) {
 
   useEffect(() => {
     console.log("TaskContextProvider - useEffect", reducedTaskState);
+
+    localStorage.setItem("taskState", JSON.stringify(reducedTaskState));
 
     if (!reducedTaskState.activeTask) {
       worker.terminate();
