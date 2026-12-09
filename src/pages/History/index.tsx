@@ -20,15 +20,15 @@ export function History() {
     if (!confirmClearHistory) return;
 
     setConfirmClearHistory(false);
-
-    dispatch({ type: "RESET_TASK" });
   }, [confirmClearHistory]);
 
   function handleDeleteAllHistory() {
     showMessage.dismissAll();
 
     showMessage.confirm("Tem certeza ?", (confirmation) => {
-      setConfirmClearHistory(confirmation);
+      if (confirmation) {
+        dispatch({ type: "RESET_TASK" });
+      }
     });
   }
 
