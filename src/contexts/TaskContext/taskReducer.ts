@@ -69,6 +69,12 @@ export function taskReducer(
         }),
       };
 
+    case TaskActionTypes.CHANGE_SETTINGS:
+      return {
+        ...taskState,
+        config: { ...action.payload },
+      };
+
     default:
       return taskState;
   }

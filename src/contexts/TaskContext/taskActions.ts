@@ -1,4 +1,5 @@
 import type { TaskModel } from "../../models/TaskModel";
+import type { TaskStateModel } from "../../models/TaskStateModel";
 
 export const TaskActionTypes = {
   START_TASK: "START_TASK",
@@ -6,6 +7,7 @@ export const TaskActionTypes = {
   RESET_TASK: "RESET_TASK",
   COUNT_DOWN: "COUNT_DOWN",
   COMPLETE_TASK: "COMPLETE_TASK",
+  CHANGE_SETTINGS: "CHANGE_SETTINGS",
 } as const;
 
 export type TaskActionTypes =
@@ -28,4 +30,8 @@ export type TaskActionModel =
     }
   | {
       type: "COMPLETE_TASK";
+    }
+  | {
+      type: "CHANGE_SETTINGS";
+      payload: TaskStateModel['config']
     };
