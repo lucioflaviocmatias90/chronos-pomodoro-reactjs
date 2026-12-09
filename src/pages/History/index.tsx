@@ -1,39 +1,35 @@
 import { TrashIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { showMessage } from "../../adapters/showMessage";
 import { Container } from "../../components/Container";
 import { DefaultButton } from "../../components/DefaultButton";
 import { Heading } from "../../components/Heading";
-import { MainTemplate } from "../../templates/MainTemplate";
-
 import { useTaskContext } from "../../contexts/TaskContext/useTaskContext";
-import type { TaskModel } from "../../models/TaskModel";
+import { MainTemplate } from "../../templates/MainTemplate";
 import { formatDate } from "../../utils/formatDate";
+import { getTaskStatus } from "../../utils/getTaskStatus";
+import { getTaskType } from "../../utils/getTaskType";
+
 import style from "./style.module.css";
 
 export function History() {
   const { taskState, dispatch } = useTaskContext();
+  const [confirmClearHistory, setConfirmClearHistory] = useState(false);
 
-  function getTaskStatus(task: TaskModel, activeTask: TaskModel | null) {
-    if (task.completedDate) return "Completa";
+  useEffect(() => {
+    if (!confirmClearHistory) return;
 
-    if (task.interruptedDate) return "Interrompida";
-
-    if (task.id === activeTask?.id) return "Em progresso";
-
-    return "Abandonada";
-  }
-
-  function getTaskType(task: (typeof taskState.tasks)[number]) {
-    if (task.type === "workTime") return "Trabalho";
-
-    if (task.type === "shortBreakTime") return "Descanso Curto";
-
-    return "Descanso Longo";
-  }
-
-  function handleDeleteAllHistory() {
-    if (!confirm("Tem certeza?")) return;
+    setConfirmClearHistory(false);
 
     dispatch({ type: "RESET_TASK" });
+  }, [confirmClearHistory]);
+
+  function handleDeleteAllHistory() {
+    showMessage.dismissAll();
+
+    showMessage.confirm("Tem certeza ?", (confirmation) => {
+      setConfirmClearHistory(confirmation);
+    });
   }
 
   return (
