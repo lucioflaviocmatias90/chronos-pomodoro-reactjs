@@ -36,7 +36,7 @@ export function History() {
     <MainTemplate>
       <Container>
         <Heading>
-          <span>History</span>
+          <span>Histórico</span>
           {taskState.tasks.length > 0 && (
             <span className={style.buttonContainer}>
               <DefaultButton
